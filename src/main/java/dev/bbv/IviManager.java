@@ -434,7 +434,7 @@ public final class IviManager {
         try {
             target.setNoDamageTicks(0);
             if (cfg().getBoolean(I + "ignore-armor", true)) {
-                var builder = DamageSource.builder(DamageType.MAGIC);
+                var builder = DamageSource.builder(DamageType.OUT_OF_WORLD);
                 if (thrower != null) {
                     builder = builder.withCausingEntity(thrower).withDirectEntity(thrower);
                 }
