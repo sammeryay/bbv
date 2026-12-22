@@ -55,8 +55,8 @@ ivi:
   particles: true
   cooldown-seconds: 60          # counted from the throw
   charge-seconds: 8             # time from an empty bar to a full one
-  min-damage-hearts: 1.0        # a throw right away
-  max-damage-hearts: 8.0        # a throw at a full bar
+  min-damage-hearts: 4.0        # a throw right away
+  max-damage-hearts: 15.0        # a throw at a full bar
   min-hold-ticks: 4             # the second click is ignored for this long (so a double click doesn't throw)
   speed: 1.1                    # blocks per tick
   range: 80                     # the fireball fizzles out after this many blocks
