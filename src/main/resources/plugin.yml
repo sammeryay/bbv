@@ -1,0 +1,13 @@
+name: BucketsBindingVows
+version: '${project.version}'
+main: dev.bbv.BbvPlugin
+api-version: '1.21'
+description: Bucket's Binding Vows - gems that give a power and take a price.
+commands:
+  bbv:
+    description: Bucket's Binding Vows
+    usage: /<command> vow <kirby|ivi> set <player> | vow remove <player> | reload
+permissions:
+  bbv.admin:
+    description: Give and remove vows, reload the config
+    default: op

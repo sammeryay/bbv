@@ -1,0 +1,76 @@
+# Bucket's Binding Vows configuration.
+# All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# Health and damage are in HEARTS. 1 heart = 2 health points, the normal bar is 10 hearts.
+
+messages:
+  no-permission: "<red>You don't have permission to do that."
+  vow-soulbound: "<gray>A Binding Vow is bound to you. It can only be removed with /bbv vow remove."
+
+soulbound: true               # vows can't be dropped, stored in chests or lost on death
+
+hud:
+  enabled: true               # the Ready! / Active / time line above the hotbar
+  update-ticks: 4
+
+# Icons are font glyphs from the resource pack (assets/bbv/font/icons.json).
+icons:
+  kirby: "<font:bbv:icons>\uE000</font>"
+  ivi: "<font:bbv:icons>\uE001</font>"
+
+items:
+  kirby:
+    name: "<!italic><#FF8FD8><bold>Kirby</bold></#FF8FD8> <#FFC2EC>Vow</#FFC2EC>"
+    material: ECHO_SHARD
+    item-model: "bbv:kirby_vow"
+  ivi:
+    name: "<!italic><#FF5A1F><bold>IVI</bold></#FF5A1F> <#FFB08A>Vow</#FFB08A>"
+    material: ECHO_SHARD
+    item-model: "bbv:ivi_vow"
+  tagline: "Binding Vow"          # the line under the name
+  tagline-color: "#9E6DD7"
+  tooltip-padding-spaces: 34
+
+# ----------------------------------------------------------------------------------------------
+# KIRBY VOW: one ability, left click. Hit a player and they are thrown out of their body.
+# ----------------------------------------------------------------------------------------------
+kirby:
+  ability-name: "Soul Swap"
+  color: "#FF8FD8"
+  particles: true
+  cooldown-seconds: 45          # counted from the moment the swap is over
+  duration-seconds: 15          # the victim gets back into their body on their own after this long
+  fling-distance: 14            # how far the victim's soul is thrown away from the body
+  fling-up: 5                   # ...and how high
+  reentry-grace-seconds: 3      # the soul can't get back into the body until this long after the throw
+  reentry-radius: 1.6           # how close the soul has to get to the body to go back into it
+  double-sneak-ms: 400          # how fast the Kirby has to double shift to give the body back
+
+# ----------------------------------------------------------------------------------------------
+# IVI VOW: one ability, left click. Hit the air to conjure a fireball above your head, hit the air
+# again to throw it. The longer it charges, the bigger it is and the harder it hits.
+# ----------------------------------------------------------------------------------------------
+ivi:
+  ability-name: "Fireball"
+  color: "#FF5A1F"
+  particles: true
+  cooldown-seconds: 60          # counted from the throw
+  charge-seconds: 8             # time from an empty bar to a full one
+  min-damage-hearts: 1.0        # a throw right away
+  max-damage-hearts: 8.0        # a throw at a full bar
+  min-hold-ticks: 4             # the second click is ignored for this long (so a double click doesn't throw)
+  speed: 1.1                    # blocks per tick
+  range: 80                     # the fireball fizzles out after this many blocks
+  splash-radius-min: 1.5        # the explosion radius of a small fireball...
+  splash-radius-max: 4.0        # ...and of a full one
+  ignite-seconds: 4             # everyone it hits burns for this long
+  ignore-armor: true            # the damage ignores armor
+  affect-mobs: true             # it also hits mobs, not just players
+
+  # CURSE 1: every fireball takes max hearts away for a while, then gives them back.
+  curse-name: "Blood Price"
+  curse-hearts: 2
+  curse-seconds: 20
+
+  # CURSE 2: at a full bar you burn until you throw the fireball (or die).
+  burn-name: "Overcharge"
+  burn-hearts-per-second: 1.0
